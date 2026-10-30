@@ -16,12 +16,17 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import javax.management.RuntimeErrorException;
+
 import org.apache.logging.log4j.ThreadContext;
 import org.springframework.web.client.RestTemplate;
 
@@ -47,10 +52,11 @@ public class PortfolioManagerApplication {
 
   public static List<String> mainReadFile(String[] args) throws IOException, URISyntaxException {
 
-    File file=resolveFileFromResources(args[0]);
-    ObjectMapper om=getObjectMapper();
-    PortfolioTrade[] trades=om.readValue(file,PortfolioTrade[].class);
-    List<String> list=new ArrayList<>();
+    // File file=resolveFileFromResources(args[0]);
+    // ObjectMapper om=getObjectMapper();
+    // PortfolioTrade[] trades=om.readValue(file,PortfolioTrade[].class);
+    List<PortfolioTrade> trades=readTradesFromJson(args[0]);
+    List<String> list=new ArrayList<>(); 
     for(PortfolioTrade trade:trades){
       list.add(trade.getSymbol());
     }
@@ -67,6 +73,13 @@ public class PortfolioManagerApplication {
 
 
 
+
+
+
+
+  // TODO: CRIO_TASK_MODULE_REST_API
+  //  Find out the closing price of each stock on the end_date and return the list
+  //  of all symbols in ascending order by its close value on end date.
 
   // Note:
   // 1. You may have to register on Tiingo to get the api_token.
@@ -140,6 +153,59 @@ public class PortfolioManagerApplication {
 
   // Note:
   // Remember to confirm that you are getting same results for annualized returns as in Module 3.
+  public static List<String> mainReadQuotes(String[] args) throws IOException, URISyntaxException {
+    List<PortfolioTrade> trades=readTradesFromJson(args[0]);
+    LocalDate endDate=LocalDate.parse(args[1]);
+    //String token=System.getenv("TIINGO_API_TOKEN");
+    String token="36bce62a4f9b6a53f02f73b496a6ac6ee5d00045";
+    if(token==null||token.isBlank()){
+      throw new IllegalStateException("Please set the Tiingo token..!");
+    }
+    RestTemplate restTemplate=new RestTemplate();
+    HashMap<String,Double> closingPrices=new HashMap<>();
+    for(PortfolioTrade trade:trades){
+      if(trade.getPurchaseDate().isAfter(endDate)){
+        throw new RuntimeException("Purchase date cannot be after end date");
+      }
+      String url=prepareUrl(trade,endDate,token);
+      TiingoCandle[] candles=restTemplate.getForObject(url,TiingoCandle[].class);
+      if(candles!=null&&candles.length>0){
+        closingPrices.put(trade.getSymbol(),candles[0].getClose());
+      }
+    }
+    List<String> symbols=new ArrayList<>(closingPrices.keySet());
+    Collections.sort(symbols,new StockSymbolcomparator(closingPrices));
+     return symbols;
+  }
+
+  // TODO:
+  //  After refactor, make sure that the tests pass by using these two commands
+  //  ./gradlew test --tests PortfolioManagerApplicationTest.readTradesFromJson
+  //  ./gradlew test --tests PortfolioManagerApplicationTest.mainReadFile
+  public static List<PortfolioTrade> readTradesFromJson(String filename) throws IOException, URISyntaxException {
+    File file=resolveFileFromResources(filename);
+    ObjectMapper om=getObjectMapper();
+    PortfolioTrade[] trades=om.readValue(file, PortfolioTrade[].class);
+    List<PortfolioTrade> list=new ArrayList<>();
+    for(PortfolioTrade trade:trades){
+      list.add(trade);
+    }
+     return list;
+  }
+
+
+  // TODO:
+  //  Build the Url using given parameters and use this function in your code to cann the API.
+  public static String prepareUrl(PortfolioTrade trade, LocalDate endDate, String token) {
+     return "https://api.tiingo.com/tiingo/daily/"+trade.getSymbol()+"/prices?startDate="+endDate+"&endDate="+endDate+"&token="+token;
+  }
+
+
+
+
+
+
+
 
 
 
@@ -149,6 +215,8 @@ public class PortfolioManagerApplication {
 
     printJsonObject(mainReadFile(args));
 
+
+    printJsonObject(mainReadQuotes(args));
 
 
   }

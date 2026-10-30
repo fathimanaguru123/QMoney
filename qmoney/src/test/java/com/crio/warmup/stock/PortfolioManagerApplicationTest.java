@@ -33,6 +33,20 @@ class PortfolioManagerApplicationTest {
   }
 
 
+  @Test
+  void mainReadQuotes() throws Exception {
+    //given
+    String filename = "trades.json";
+    // String token="36bce62a4f9b6a53f02f73b496a6ac6ee5d00045";
+    List<String> expected = Arrays.asList(new String[]{"MSFT", "AAPL", "GOOGL"});
+
+    //when
+    List<String> actual = PortfolioManagerApplication
+        .mainReadQuotes(new String[]{filename, "2019-12-12"});
+
+    //then
+    Assertions.assertEquals(expected, actual);
+  }
 
 
 
