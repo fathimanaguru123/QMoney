@@ -197,7 +197,7 @@ public class PortfolioManagerApplication {
   // TODO:
   //  Build the Url using given parameters and use this function in your code to cann the API.
   public static String prepareUrl(PortfolioTrade trade, LocalDate endDate, String token) {
-     return "https://api.tiingo.com/tiingo/daily/"+trade.getSymbol()+"/prices?startDate="+endDate+"&endDate="+endDate+"&token="+token;
+     return "https://api.tiingo.com/tiingo/daily/"+trade.getSymbol()+"/prices?startDate="+trade.getPurchaseDate()+"&endDate="+endDate+"&token="+token;
   }
 
 
