@@ -53,7 +53,6 @@ public class PortfolioManagerApplication {
   //  2. You can use "./gradlew build" to check if your code builds successfully.
 
   public static List<String> mainReadFile(String[] args) throws IOException, URISyntaxException {
-
     // File file=resolveFileFromResources(args[0]);
     // ObjectMapper om=getObjectMapper();
     // PortfolioTrade[] trades=om.readValue(file,PortfolioTrade[].class);
@@ -150,8 +149,8 @@ public class PortfolioManagerApplication {
   public static List<String> debugOutputs() {
 
      String valueOfArgument0 = "trades.json";
-     String resultOfResolveFilePathArgs0 = "resolveFileFromResources(args[0])";
-     String toStringOfObjectMapper = "getObjectMapper().toString()";
+     String resultOfResolveFilePathArgs0 = "trades.json";
+     String toStringOfObjectMapper = "ObjectMapper";
      String functionNameFromTestFileInStackTrace = "mainReadFile";
      String lineNumberFromTestFileInStackTrace = "29";
 
@@ -162,12 +161,12 @@ public class PortfolioManagerApplication {
   }
 
 
-  public static String getToken() throws Exception{
+  public static String getToken(){
     // String token=System.getenv("TIINGO_API_TOKEN");
     // if(token==null||token.isBlank()){
     //   throw new IllegalStateException("Please set a valid Tiingo token..!");
     // }
-    return "36bce62a4f9b6a53f02f73b496a6ac6ee5d00045";
+    return "4fe773076dfdeeb9d4514bba13b143799151d4ec";
   }
 
 
@@ -176,7 +175,7 @@ public class PortfolioManagerApplication {
 
   // Note:
   // Remember to confirm that you are getting same results for annualized returns as in Module 3.
-  public static List<String> mainReadQuotes(String[] args) throws Exception {
+  public static List<String> mainReadQuotes(String[] args) throws IOException, URISyntaxException{
     List<PortfolioTrade> trades=readTradesFromJson(args[0]);
     LocalDate endDate=LocalDate.parse(args[1]);
     //String token=System.getenv("TIINGO_API_TOKEN");
@@ -190,7 +189,7 @@ public class PortfolioManagerApplication {
       String url=prepareUrl(trade,endDate,token);
       TiingoCandle[] candles=restTemplate.getForObject(url,TiingoCandle[].class);
       if(candles!=null&&candles.length>0){
-        closingPrices.put(trade.getSymbol(),candles[0].getClose());
+        closingPrices.put(trade.getSymbol(), candles[candles.length-1].getClose());
       }
     }
     List<String> symbols=new ArrayList<>(closingPrices.keySet());
@@ -245,8 +244,7 @@ public class PortfolioManagerApplication {
      return new ArrayList<Candle>(Arrays.asList(candles));
   }
 
-  public static List<AnnualizedReturn> mainCalculateSingleReturn(String[] args)
-      throws Exception {
+  public static List<AnnualizedReturn> mainCalculateSingleReturn(String[] args) throws IOException, URISyntaxException{
         List<PortfolioTrade> trades=readTradesFromJson(args[0]);
         LocalDate endDate=LocalDate.parse(args[1]);
         List<AnnualizedReturn> annualizedReturns=new ArrayList<>();
@@ -278,6 +276,7 @@ public class PortfolioManagerApplication {
 
         annualizedReturns.add(annualizedReturn);
       }
+      Collections.sort(annualizedReturns,new AnnualizedReturnsComparator());
       return annualizedReturns;
 
     }

@@ -1,6 +1,8 @@
 
 package com.crio.warmup.stock;
 
+import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
@@ -9,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class ModuleTwoTest {
 
   @Test
-  void mainReadQuotes() throws Exception {
+  void mainReadQuotes() throws IOException, URISyntaxException{
     //given
     String filename = "assessments/trades.json";
     List<String> expected = Arrays.asList(new String[]{"CTS", "CSCO", "MSFT"});
@@ -23,7 +25,7 @@ class ModuleTwoTest {
   }
 
   @Test
-  void mainReadQuotesEdgeCase() throws Exception {
+  void mainReadQuotesEdgeCase() throws IOException, URISyntaxException{
     //given
     String filename = "assessments/empty.json";
     List<String> expected = Arrays.asList(new String[]{});

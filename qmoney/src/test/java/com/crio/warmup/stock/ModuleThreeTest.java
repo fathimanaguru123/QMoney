@@ -2,6 +2,9 @@
 package com.crio.warmup.stock;
 
 import com.crio.warmup.stock.dto.AnnualizedReturn;
+
+import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -70,7 +73,7 @@ class ModuleThreeTest {
   }
 
   @Test
-  void mainCalculateReturnsOldTrades() throws Exception {
+  void mainCalculateReturnsOldTrades() throws IOException, URISyntaxException{
     //given
     String filename = "assessments/trades_old.json";
 
@@ -81,6 +84,7 @@ class ModuleThreeTest {
     //then
     List<String> symbols = result.stream().map(AnnualizedReturn::getSymbol)
         .collect(Collectors.toList());
+        //System.out.println(symbols);
     Assertions.assertEquals(0.141, result.get(0).getAnnualizedReturn(), 0.01);
     Assertions.assertEquals(0.091, result.get(1).getAnnualizedReturn(), 0.01);
     Assertions.assertEquals(0.056, result.get(2).getAnnualizedReturn(), 0.01);
