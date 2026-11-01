@@ -1,4 +1,3 @@
-
 package com.crio.warmup.stock;
 
 import com.crio.warmup.stock.dto.Candle;
@@ -49,6 +48,7 @@ class ModuleThreeRefactorTest {
 
   @Test
   public void fetchCandles() throws Exception {
+  //public void fetchCandles() throws JsonProcessingException {
     PortfolioTrade trade = new PortfolioTrade();
     trade.setPurchaseDate(LocalDate.parse("2020-01-01"));
     trade.setSymbol("AAPL");
