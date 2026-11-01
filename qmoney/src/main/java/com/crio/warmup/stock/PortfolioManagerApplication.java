@@ -166,7 +166,7 @@ public class PortfolioManagerApplication {
     // if(token==null||token.isBlank()){
     //   throw new IllegalStateException("Please set a valid Tiingo token..!");
     // }
-    return "4fe773076dfdeeb9d4514bba13b143799151d4ec";
+    return "7c2e998a1c32b8226c58bdcaf8f808c97afc3606";
   }
 
 
