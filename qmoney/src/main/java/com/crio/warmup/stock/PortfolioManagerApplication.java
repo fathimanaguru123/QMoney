@@ -31,17 +31,17 @@ import java.util.logging.Logger;
 
 //import javax.management.RuntimeErrorException;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
-import java.util.UUID;
-import java.util.logging.Logger;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+// import java.nio.file.Files;
+// import java.nio.file.Paths;
+// import java.time.LocalDate;
+// import java.time.temporal.ChronoUnit;
+// import java.util.Arrays;
+// import java.util.Comparator;
+// import java.util.List;
+// import java.util.UUID;
+// import java.util.logging.Logger;
+// import java.util.stream.Collectors;
+// import java.util.stream.Stream;
 import org.apache.logging.log4j.ThreadContext;
 import org.springframework.web.client.RestTemplate;
 
@@ -319,11 +319,6 @@ public class PortfolioManagerApplication {
 
       return new AnnualizedReturn(trade.getSymbol(), annualized_returns, totalReturns);
   }
-
-
-
-
-
 
 
 
