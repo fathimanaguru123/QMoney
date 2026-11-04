@@ -366,8 +366,6 @@ public class PortfolioManagerApplication {
     printJsonObject(mainCalculateSingleReturn(args));
 
 
-
-
     printJsonObject(mainCalculateReturnsAfterRefactor(args));
   }
 }
